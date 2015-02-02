@@ -27,15 +27,17 @@ The top-level project directory will be referred to as `<proj_dir>` which will a
 
 The files under `<proj_dir>` include:
 * Makefile
-** Standard `make­`-like behavior here.  Typical targets include:
-* * * `test` to drive the project test harness
-* * * `build` to create the RPMs for deployment
-* * * `docs` to build the project documentation
+  * Standard `make­`-like behavior here.  Typical targets include:
+    * `test` to drive the project test harness
+    * `build` to create the RPMs for deployment
+    * `docs` to build the project documentation
 * `doc`
-* * The raw reStructuredText­-style markup that is used to build the project documentation with Sphinx
-* `baip_parser`
-* * project source code directory.  This could be any token but has been set to baip_parser to reflect the BAIP Parser project context
+  * The raw reStructuredText­-style markup that is used to build the project documentation with Sphinx
+  * `baip_parser`
+  * project source code directory.  This could be any token but has been set to baip_parser to reflect the BAIP Parser project context
 * `MANIFEST.in`, `README.txt`, `setup.cfg`and `setup.py` are all required by Python's `setuptools` which are required to build our RPM
+
+From the command line:
 
     $ ls ­1 <proj_dir>
     doc
@@ -46,5 +48,37 @@ The files under `<proj_dir>` include:
     setup.cfg
     setup.py
 
+## Test Driven Development (TDD) Support
+Since the TDD workflow pattern requires frequent calls to the test harness, the command itself has been factored into the Makefile.  To invoke the unit test harness for the project simply run `make test` from within the <proj_dir>:
 
+    $ cd <proj_dir>
+    $ make test
+    ...
+    2014­06­25 14:00:38,785 DEBUG:: Bogus.bogus_tuple set to "('tuple item 3', 'tuple item 4')"
+    2014­06­25 14:00:38,787 DEBUG:: Bogus.bogus_tuple set to "()"
+    ok
+    ------------------------------------------------------------------------------
+    XML: nosetests.xml
+    ------------------------------------------------------------------------------
+    Ran 24 tests in 0.095s
+    OK
 
+`OK` denotes successful completion of the unit tests.  `OK` is also a trigger used within the Jenkins CI tool.
+
+## Project Documentation
+To build the project documentation, use the `docs` target within the Makefile:
+
+    $ cd <proj_dir>
+    $ make docs
+    PYTHONPATH=. sphinx­1.0­build ­b html doc/source doc/build
+    Running Sphinx v1.0.8
+    loading pickled environment... not yet created
+    ...
+    build succeeded.
+
+Sphinx will create a web browse­able directory structure with content taken directly from the source code. To sample the content, you can spin up the project's simple web server and navigate to your server's IP at port 8888 using any web browser.  To start the project web server:
+
+    $ cd <proj_dir>/doc/build
+    $ ./http_server.py
+
+The project's web server is very simple and will block your command line.  To kill the web server use `Ctrl­-C`
