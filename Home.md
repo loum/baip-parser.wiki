@@ -82,3 +82,22 @@ Sphinx will create a web browse­able directory structure with content taken dir
     $ ./http_server.py
 
 The project's web server is very simple and will block your command line.  To kill the web server use `Ctrl­-C`
+
+## RPM Package Build
+Python's [setuptools](https://pypi.python.org/pypi/setuptools/12.0.5) drives the project's RPM build.  Again, this is managed via the Makefile:
+
+    $ cd <proj_dir>
+    $ make build
+    ...
+    moving build/bdist.linux-­x86_64/rpm/SRPMS/python­-baip-parser-­0.0.1-1.src.rpm ­> dist
+    moving build/bdist.linux­-x86_64/rpm/RPMS/noarch/python­-baip-parser-0.0.1­-1.noarch.rpm ­> dist
+
+A successful build will create an RPM bundle under the `<proj_dir>/dist` directory:
+
+    $ cd <proj_dir>
+    $ ls ­-1 dist
+    python­-baip-parser-0.0.1­-1.noarch.rpm
+    python­-baip-parser-0.0.1­-1.src.rpm
+    python­-baip-parser-0.0.1-1.tar.gz
+
+`python­-baip-parser-0.0.1­-1.noarch.rpm` is the package that should eventually be deployed to your preferred package hosting solution.
